@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>F&J COSTRUZIONI - Area Dipendenti</title>
+  <title>F&amp;J COSTRUZIONI - Area Dipendenti</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#f59e0b" />
   <link rel="apple-touch-icon" href="icon-512.png" />
@@ -22,7 +22,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 84px; min-height: 100vh; }
 
-    /* Header */
     header {
       background: var(--surface);
       padding: 14px 16px;
@@ -50,8 +49,7 @@
     }
     .role-btn.active { background: var(--accent); color: #0f172a; }
 
-    /* Container & Views */
-    main { padding: 16px; max-width: 600px; margin: 0 auto; }
+    main { padding: 16px; max-width: 680px; margin: 0 auto; }
     .view { display: none; }
     .view.active { display: block; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -60,16 +58,14 @@
       background: var(--surface); border-radius: 14px; padding: 16px;
       margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.06);
     }
-    .card h2 { font-size: 16px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+    .card h2 { font-size: 16px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .muted { color: var(--muted); font-size: 13px; }
 
-    /* Grid KPI */
     .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .kpi { background: var(--surface); padding: 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.06); }
     .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
     .kpi .value { font-size: 24px; font-weight: 800; color: var(--accent); margin-top: 4px; }
 
-    /* List Items */
     .list-item {
       display: flex; align-items: center; justify-content: space-between;
       padding: 12px; background: rgba(15,23,42,0.5); border-radius: 10px; margin-bottom: 8px;
@@ -84,16 +80,17 @@
     }
     .badge.ok { background: rgba(16,185,129,0.15); color: var(--success); }
 
-    /* Buttons & Inputs */
     .btn {
       background: var(--accent); color: #0f172a; border: none; border-radius: 10px;
       padding: 10px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
     .btn.full { width: 100%; padding: 12px; font-size: 14px; }
     .btn.secondary { background: var(--surface-light); color: var(--text); }
+    .btn.danger { background: rgba(239,68,68,0.18); color: #fca5a5; }
     .btn.sm { padding: 6px 10px; font-size: 12px; }
 
     .form-group { margin-bottom: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
     input, select, textarea {
       width: 100%; background: var(--bg); color: var(--text);
@@ -102,7 +99,17 @@
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 
-    /* Filters */
+    /* TABELLA ORE */
+    .table-controls { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+    .table-controls input[type="month"] { width: auto; flex: 1; min-width: 140px; padding: 8px 10px; font-size: 13px; }
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 13px; background: rgba(15,23,42,0.55); }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.07); vertical-align: middle; }
+    th { background: var(--bg); color: var(--accent); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+    td.num, th.num { text-align: right; font-weight: 700; white-space: nowrap; }
+    td.nowrap { white-space: nowrap; }
+    tfoot td { background: rgba(245,158,11,0.12); color: var(--text); font-weight: 800; border-bottom: none; }
+
     .filters { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; }
     .chip {
       background: var(--surface); color: var(--muted); border: 1px solid rgba(255,255,255,0.1);
@@ -110,7 +117,6 @@
     }
     .chip.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
 
-    /* Bottom Nav */
     nav {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: var(--surface); border-top: 1px solid rgba(255,255,255,0.08);
@@ -124,7 +130,6 @@
     .nav-btn .icon { font-size: 18px; }
     .nav-btn.active { color: var(--accent); }
 
-    /* Toast */
     #toast {
       position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
       background: var(--success); color: #052e16; font-weight: 700; font-size: 13px;
@@ -140,7 +145,7 @@
       <div class="logo">F&amp;J</div>
       <div class="brand-text">
         <h1>F&amp;J COSTRUZIONI</h1>
-        <span id="role-label">Dipendente • Demo</span>
+        <span id="role-label">Dipendente • Locale</span>
       </div>
     </div>
     <div class="role-toggle">
@@ -154,13 +159,13 @@
     <section id="view-home" class="view active">
       <div class="card">
         <h2 id="welcome-title">Ciao, Mario Rossi</h2>
-        <p class="muted" id="welcome-sub">Area riservata dipendenti • Cantiere attuale: Via Roma 14</p>
+        <p class="muted" id="welcome-sub">Area riservata dipendenti • Registro ore salvato sul dispositivo</p>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi">
-          <div class="label">Ore questo mese</div>
-          <div class="value" id="home-total-hours">128 h</div>
+          <div class="label">Ore mese selezionato</div>
+          <div class="value" id="home-total-hours">0 h</div>
         </div>
         <div class="kpi">
           <div class="label">Documenti</div>
@@ -221,24 +226,60 @@
     <section id="view-hours" class="view">
       <div class="card">
         <h2>Registra Ore Cantiere</h2>
-        <div class="form-group">
-          <label>Data</label>
-          <input type="date" id="hour-date" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Data</label>
+            <input type="date" id="hour-date" />
+          </div>
+          <div class="form-group">
+            <label>Ore lavorate</label>
+            <input type="number" id="hour-amount" min="0.5" max="24" step="0.5" value="8" />
+          </div>
         </div>
         <div class="form-group">
           <label>Cantiere</label>
           <input type="text" id="hour-site" placeholder="Es. Via Roma 14, Milano" />
         </div>
         <div class="form-group">
-          <label>Ore lavorate</label>
-          <input type="number" id="hour-amount" min="1" max="16" value="8" />
+          <label>Note (opzionale)</label>
+          <input type="text" id="hour-note" placeholder="Es. Straordinario, gettata, pioggia..." />
         </div>
-        <button class="btn full" onclick="addHours()">Salva Turno</button>
+        <button class="btn full" onclick="addHours()">Salva Turno in Tabella</button>
       </div>
 
       <div class="card">
-        <h2>Riepilogo Turni <span class="badge ok" id="hours-badge">128 h</span></h2>
-        <div id="hours-list"></div>
+        <h2>
+          <span>Tabella Mensile Ore</span>
+          <span class="badge ok" id="hours-badge">0 h</span>
+        </h2>
+
+        <div class="table-controls">
+          <input type="month" id="month-filter" onchange="renderHours()" />
+          <button class="btn sm secondary" onclick="exportMonthCsv()">Esporta Excel (CSV)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Giorno</th>
+                <th>Cantiere</th>
+                <th class="num">Ore</th>
+                <th>Note</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="hours-tbody"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">TOTALE MESE</td>
+                <td class="num" id="hours-tfoot-total">0 h</td>
+                <td colspan="2"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -294,6 +335,9 @@
   <div id="toast">Salvato!</div>
 
   <script>
+    const SHIFTS_KEY = 'fj_costruzioni_shifts_v2';
+    const DAYS_IT = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
+
     let currentFilter = 'all';
     const docs = [
       { title: 'Busta Paga Novembre 2026', type: 'busta', date: '10 Dic 2026', size: '240 KB' },
@@ -301,14 +345,30 @@
       { title: 'Busta Paga Settembre 2026', type: 'busta', date: '10 Ott 2026', size: '238 KB' },
       { title: 'Certificazione Unica (CU) 2026', type: 'cu', date: '16 Mar 2026', size: '410 KB' }
     ];
-    const shifts = [
-      { date: '2026-12-22', site: 'Via Roma 14', hours: 8 },
-      { date: '2026-12-21', site: 'Via Roma 14', hours: 8 },
-      { date: '2026-12-20', site: 'Piazza Verdi 3', hours: 8 }
-    ];
-    let baseMonthlyHours = 104; // ore precedenti nel mese
 
-    document.getElementById('hour-date').valueAsDate = new Date();
+    function getShifts() {
+      try {
+        const raw = localStorage.getItem(SHIFTS_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return [];
+    }
+
+    function setShifts(list) {
+      localStorage.setItem(SHIFTS_KEY, JSON.stringify(list));
+    }
+
+    function getDayName(isoDate) {
+      if (!isoDate) return '-';
+      const parts = isoDate.split('-').map(Number);
+      if (parts.length !== 3) return '-';
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return DAYS_IT[d.getDay()];
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -329,11 +389,11 @@
       btn.classList.add('active');
       const isAdmin = role === 'admin';
       document.getElementById('admin-panel').style.display = isAdmin ? 'block' : 'none';
-      document.getElementById('role-label').textContent = isAdmin ? 'Amministratore • Demo' : 'Dipendente • Demo';
+      document.getElementById('role-label').textContent = isAdmin ? 'Amministratore • Locale' : 'Dipendente • Locale';
       document.getElementById('welcome-title').textContent = isAdmin ? 'Modalità Amministratore' : 'Ciao, Mario Rossi';
       document.getElementById('welcome-sub').textContent = isAdmin
         ? 'Gestione documenti aziendali e avvisi F&J COSTRUZIONI'
-        : 'Area riservata dipendenti • Cantiere attuale: Via Roma 14';
+        : 'Area riservata dipendenti • Registro ore salvato sul dispositivo';
     }
 
     function renderDocs() {
@@ -369,30 +429,83 @@
     }
 
     function renderHours() {
-      const list = document.getElementById('hours-list');
-      list.innerHTML = shifts.map(s => `
-        <div class="list-item">
-          <div>
-            <div class="item-title">${s.site}</div>
-            <div class="item-sub">${s.date}</div>
-          </div>
-          <span class="badge">${s.hours} h</span>
-        </div>
-      `).join('');
-      const total = baseMonthlyHours + shifts.reduce((acc, s) => acc + Number(s.hours), 0);
+      const month = document.getElementById('month-filter').value;
+      const all = getShifts();
+      const filtered = all
+        .filter(s => !month || s.date.startsWith(month))
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      const tbody = document.getElementById('hours-tbody');
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="muted" style="text-align:center; padding:16px;">Nessun turno registrato in questo mese.</td></tr>';
+      } else {
+        tbody.innerHTML = filtered.map(s => `
+          <tr>
+            <td class="nowrap">${s.date}</td>
+            <td class="nowrap">${getDayName(s.date)}</td>
+            <td>${escapeHtml(s.site)}</td>
+            <td class="num">${s.hours} h</td>
+            <td>${escapeHtml(s.note || '-')}</td>
+            <td class="nowrap">
+              <button class="btn sm danger" onclick="deleteShift(${s.id})" title="Elimina">✕</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      const total = filtered.reduce((acc, s) => acc + Number(s.hours || 0), 0);
       document.getElementById('home-total-hours').textContent = total + ' h';
       document.getElementById('hours-badge').textContent = total + ' h';
+      document.getElementById('hours-tfoot-total').textContent = total + ' h';
     }
 
     function addHours() {
       const date = document.getElementById('hour-date').value;
-      const site = document.getElementById('hour-site').value.trim() || 'Cantiere principale';
+      const site = document.getElementById('hour-site').value.trim();
       const hours = Number(document.getElementById('hour-amount').value);
-      if (!date || hours <= 0) return showToast('Inserisci dati validi');
-      shifts.unshift({ date, site, hours });
+      const note = document.getElementById('hour-note').value.trim();
+      if (!date || !site || !hours || hours <= 0) return showToast('Inserisci data, cantiere e ore');
+
+      const shifts = getShifts();
+      shifts.push({ id: Date.now(), date, site, hours, note });
+      setShifts(shifts);
+
       document.getElementById('hour-site').value = '';
+      document.getElementById('hour-note').value = '';
+      document.getElementById('month-filter').value = date.slice(0, 7);
       renderHours();
-      showToast('Turno aggiunto (+' + hours + ' h)');
+      showToast('Turno salvato (+' + hours + ' h)');
+    }
+
+    function deleteShift(id) {
+      setShifts(getShifts().filter(s => s.id !== id));
+      renderHours();
+      showToast('Turno eliminato');
+    }
+
+    function exportMonthCsv() {
+      const month = document.getElementById('month-filter').value;
+      const rows = getShifts()
+        .filter(s => !month || s.date.startsWith(month))
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      if (!rows.length) return showToast('Nessun turno da esportare');
+
+      const total = rows.reduce((sum, s) => sum + Number(s.hours || 0), 0);
+      let csv = 'Data;Giorno;Cantiere;Ore;Note\n';
+      rows.forEach(s => {
+        const cleanSite = String(s.site || '').replace(/"/g, '""');
+        const cleanNote = String(s.note || '').replace(/"/g, '""');
+        csv += `${s.date};${getDayName(s.date)};"${cleanSite}";${s.hours};"${cleanNote}"\n`;
+      });
+      csv += `;;;;\nTOTALE MESE;;;${total};\n`;
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `fj-ore-${month || 'tutto'}.csv`;
+      a.click();
+      showToast('Tabella CSV scaricata');
     }
 
     function sendLeave() {
@@ -402,6 +515,10 @@
       document.getElementById('leave-note').value = '';
       showToast('Richiesta inviata (Demo)');
     }
+
+    const now = new Date();
+    document.getElementById('hour-date').valueAsDate = now;
+    document.getElementById('month-filter').value = now.toISOString().slice(0, 7);
 
     renderDocs();
     renderHours();
