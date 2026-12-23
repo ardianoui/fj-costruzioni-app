@@ -1,7 +1,7 @@
 {
   "name": "F&J COSTRUZIONI - Area Dipendenti",
   "short_name": "F&J App",
-  "start_url": "/index.html",
+  "start_url": "index.html",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#f59e0b",
