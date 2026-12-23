@@ -3,261 +3,350 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>F&amp;J COSTRUZIONI - Area Dipendenti</title>
+  <title>Ardian Berisha • Portale Ore &amp; PDF</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#f59e0b" />
+  <meta name="theme-color" content="#0f172a" />
   <link rel="apple-touch-icon" href="icon-512.png" />
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-light: #334155;
-      --accent: #f59e0b;
-      --accent-dark: #d97706;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --success: #10b981;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --amber: #f59e0b;
+      --amber-soft: #fef3c7;
+      --amber-ink: #92400e;
+      --border: #e2e8f0;
+      --ok: #10b981;
       --danger: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 84px; min-height: 100vh; }
+    body { background: var(--bg); color: var(--ink); padding-bottom: 84px; min-height: 100vh; }
 
-    header {
-      background: var(--surface);
-      padding: 14px 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      position: sticky; top: 0; z-index: 20;
-      display: flex; align-items: center; justify-content: space-between;
+    /* TOP BAR SCURA COME MOCKUP */
+    .topbar {
+      background: var(--navy); color: #fff; padding: 14px 16px 16px;
+      position: sticky; top: 0; z-index: 25;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.18);
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: var(--accent); color: #0f172a;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 14px; letter-spacing: -0.5px;
+    .topbar-inner { max-width: 720px; margin: 0 auto; }
+    .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .demo-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(245,158,11,0.14); color: #fbbf24;
+      border: 1px solid rgba(245,158,11,0.35);
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
     }
-    .brand-text h1 { font-size: 15px; font-weight: 700; line-height: 1.1; }
-    .brand-text span { font-size: 11px; color: var(--accent); font-weight: 600; }
+    .demo-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
 
-    .role-toggle {
-      display: flex; background: var(--bg); border-radius: 20px; padding: 3px;
-      border: 1px solid rgba(255,255,255,0.1);
+    .role-switch {
+      display: inline-flex; background: var(--navy-2); border-radius: 999px; padding: 3px;
+      border: 1px solid rgba(255,255,255,0.12);
     }
     .role-btn {
-      border: none; background: transparent; color: var(--muted);
-      font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 16px; cursor: pointer;
+      border: none; background: transparent; color: #cbd5e1;
+      font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; cursor: pointer;
     }
-    .role-btn.active { background: var(--accent); color: #0f172a; }
+    .role-btn.active { background: var(--amber); color: var(--navy); font-weight: 700; }
 
-    main { padding: 16px; max-width: 680px; margin: 0 auto; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+    .brand-left { display: flex; align-items: center; gap: 11px; }
+    .logo-box {
+      width: 42px; height: 42px; border-radius: 12px; background: var(--amber); color: var(--navy);
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 12px; color: #cbd5e1; margin-top: 1px; }
+
+    .user-chip {
+      display: flex; align-items: center; gap: 9px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      padding: 6px 10px 6px 6px; border-radius: 999px;
+    }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 50%; background: #334155; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800;
+    }
+    .user-name { font-size: 12px; font-weight: 700; line-height: 1.1; }
+    .user-role { font-size: 10px; color: #94a3b8; }
+
+    main { max-width: 720px; margin: 0 auto; padding: 16px; }
     .view { display: none; }
-    .view.active { display: block; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .view.active { display: block; animation: fade 0.18s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
+    /* HERO CARD SCURA */
+    .hero-card {
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      color: #fff; border-radius: 20px; padding: 20px; margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.16);
+    }
+    .hero-greet { font-size: 13px; color: #cbd5e1; }
+    .hero-name { font-size: 26px; font-weight: 800; margin-top: 2px; letter-spacing: -0.4px; }
+    .hero-site { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #fbbf24; margin-top: 6px; font-weight: 600; }
+
+    .hero-kpis {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 14px;
+    }
+    .hero-kpi-lbl { font-size: 12px; color: #cbd5e1; display: flex; justify-content: space-between; align-items: center; }
+    .hero-kpi-val { font-size: 30px; font-weight: 900; margin-top: 6px; letter-spacing: -0.6px; }
+    .hero-kpi-val span { font-size: 14px; font-weight: 700; color: #cbd5e1; margin-left: 2px; }
+    .hero-kpi-val.amber { color: var(--amber); }
+
+    /* AVVISO DIREZIONE */
+    .notice-card {
+      background: var(--amber-soft); border: 1px solid #fde68a; border-radius: 18px;
+      padding: 16px; margin-bottom: 14px; display: flex; gap: 12px; align-items: flex-start;
+    }
+    .notice-icon {
+      width: 38px; height: 38px; border-radius: 12px; background: var(--amber); color: var(--navy);
+      display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0;
+    }
+    .notice-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .notice-tag { font-size: 11px; font-weight: 800; color: var(--amber-ink); letter-spacing: 0.6px; text-transform: uppercase; }
+    .notice-date { font-size: 12px; color: var(--amber-ink); font-weight: 600; }
+    .notice-title { font-size: 16px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .notice-body { font-size: 13px; color: #334155; line-height: 1.45; margin-top: 6px; }
+
+    /* CARD CHIARE */
     .card {
-      background: var(--surface); border-radius: 14px; padding: 16px;
-      margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.06);
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(15,23,42,0.04);
     }
-    .card h2 { font-size: 16px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .muted { color: var(--muted); font-size: 13px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-head h2 { font-size: 16px; font-weight: 800; }
+    .link-btn { background: none; border: none; color: var(--amber-ink); font-weight: 700; font-size: 13px; cursor: pointer; }
 
-    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .kpi { background: var(--surface); padding: 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.06); }
-    .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .kpi .value { font-size: 24px; font-weight: 800; color: var(--accent); margin-top: 4px; }
-
-    .list-item {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px; background: rgba(15,23,42,0.5); border-radius: 10px; margin-bottom: 8px;
+    .payslip-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 12px;
     }
-    .list-item:last-child { margin-bottom: 0; }
-    .item-title { font-size: 14px; font-weight: 600; }
-    .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    .badge {
-      font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 12px;
-      background: rgba(245,158,11,0.15); color: var(--accent);
+    .payslip-left { display: flex; align-items: center; gap: 12px; }
+    .payslip-icon {
+      width: 44px; height: 44px; border-radius: 12px; background: #e2e8f0; color: var(--navy);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0;
     }
-    .badge.ok { background: rgba(16,185,129,0.15); color: var(--success); }
+    .payslip-title { font-size: 15px; font-weight: 800; }
+    .payslip-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     .btn {
-      background: var(--accent); color: #0f172a; border: none; border-radius: 10px;
-      padding: 10px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
+      background: var(--navy); color: #fff; border: none; border-radius: 12px;
+      padding: 10px 16px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
-    .btn.full { width: 100%; padding: 12px; font-size: 14px; }
-    .btn.secondary { background: var(--surface-light); color: var(--text); }
-    .btn.danger { background: rgba(239,68,68,0.18); color: #fca5a5; }
-    .btn.sm { padding: 6px 10px; font-size: 12px; }
+    .btn.amber { background: var(--amber); color: var(--navy); }
+    .btn.soft { background: #e2e8f0; color: var(--ink); }
+    .btn.danger { background: #fee2e2; color: #991b1b; }
+    .btn.sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    .btn.full { width: 100%; padding: 12px; }
 
-    .form-group { margin-bottom: 12px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-    input, select, textarea {
-      width: 100%; background: var(--bg); color: var(--text);
-      border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
-      padding: 10px 12px; font-size: 14px; outline: none;
+    .form-group { margin-bottom: 11px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    input, select {
+      width: 100%; background: #f8fafc; color: var(--ink);
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 14px;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    input:focus, select:focus { outline: none; border-color: var(--navy); }
 
     /* TABELLA ORE */
-    .table-controls { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
-    .table-controls input[type="month"] { width: auto; flex: 1; min-width: 140px; padding: 8px 10px; font-size: 13px; }
-    .table-wrap { width: 100%; overflow-x: auto; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); }
-    table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 13px; background: rgba(15,23,42,0.55); }
-    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.07); vertical-align: middle; }
-    th { background: var(--bg); color: var(--accent); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .table-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .table-bar input[type="month"] { width: auto; flex: 1; min-width: 140px; padding: 8px 10px; font-size: 13px; }
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 13px; background: #fff; }
+    th, td { padding: 10px 9px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
     td.num, th.num { text-align: right; font-weight: 700; white-space: nowrap; }
     td.nowrap { white-space: nowrap; }
-    tfoot td { background: rgba(245,158,11,0.12); color: var(--text); font-weight: 800; border-bottom: none; }
+    tfoot td { background: #fef3c7; color: var(--navy); font-weight: 800; border-bottom: none; }
 
-    .filters { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; }
-    .chip {
-      background: var(--surface); color: var(--muted); border: 1px solid rgba(255,255,255,0.1);
-      padding: 6px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; white-space: nowrap;
+    .list-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px; border: 1px solid var(--border); border-radius: 14px; margin-bottom: 8px; background: #f8fafc;
     }
-    .chip.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
+    .actions { display: flex; gap: 6px; flex-shrink: 0; }
 
+    /* BOTTOM NAV */
     nav {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: var(--surface); border-top: 1px solid rgba(255,255,255,0.08);
-      display: flex; justify-content: space-around; padding: 8px 4px 12px; z-index: 30;
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+      padding: 8px 4px 12px; z-index: 30;
     }
     .nav-btn {
       background: none; border: none; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      font-size: 11px; font-weight: 600; cursor: pointer; flex: 1;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 11px; font-weight: 700; cursor: pointer; flex: 1;
     }
-    .nav-btn .icon { font-size: 18px; }
-    .nav-btn.active { color: var(--accent); }
+    .nav-btn.active { color: var(--navy); }
 
     #toast {
-      position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
-      background: var(--success); color: #052e16; font-weight: 700; font-size: 13px;
-      padding: 10px 16px; border-radius: 20px; display: none; z-index: 50;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
+      background: var(--navy); color: #fff; font-weight: 700; font-size: 13px;
+      padding: 10px 16px; border-radius: 999px; display: none; z-index: 60;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="brand">
-      <div class="logo">F&amp;J</div>
-      <div class="brand-text">
-        <h1>F&amp;J COSTRUZIONI</h1>
-        <span id="role-label">Dipendente • Locale</span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <span class="demo-pill"><span class="demo-dot"></span> Modalità Locale</span>
+        <div class="role-switch">
+          <button class="role-btn active" onclick="setRole('dipendente', this)">Dipendente</button>
+          <button class="role-btn" onclick="setRole('admin', this)">Admin</button>
+        </div>
       </div>
-    </div>
-    <div class="role-toggle">
-      <button class="role-btn active" onclick="setRole('dipendente', this)">Operaio</button>
-      <button class="role-btn" onclick="setRole('admin', this)">Admin</button>
+
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="logo-box">👷</div>
+          <div>
+            <div class="brand-title">ARDIAN BERISHA</div>
+            <div class="brand-sub">Portale Ore &amp; PDF Personale</div>
+          </div>
+        </div>
+        <div class="user-chip">
+          <div class="avatar" id="avatar-initials">AB</div>
+          <div>
+            <div class="user-name" id="header-user-name">Ardian Berisha</div>
+            <div class="user-role" id="header-user-role">Operaio / Diario</div>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- VIEW: HOME -->
+    <!-- HOME -->
     <section id="view-home" class="view active">
-      <div class="card">
-        <h2 id="welcome-title">Ciao, Mario Rossi</h2>
-        <p class="muted" id="welcome-sub">Area riservata dipendenti • Registro ore salvato sul dispositivo</p>
+      <div class="hero-card">
+        <div class="hero-greet">Benvenuto,</div>
+        <div class="hero-name" id="hero-name">Ardian Berisha</div>
+        <div class="hero-site">📍 Cantiere attivo: <span id="hero-site-name">Residenza Parco Nord</span></div>
+
+        <div class="hero-kpis">
+          <div>
+            <div class="hero-kpi-lbl"><span id="hero-month-label">Ore Mese</span><span>🕒</span></div>
+            <div class="hero-kpi-val" id="hero-hours">0<span>h</span></div>
+          </div>
+          <div>
+            <div class="hero-kpi-lbl"><span>Straordinari</span><span>⚡</span></div>
+            <div class="hero-kpi-val amber" id="hero-ot">0<span>h</span></div>
+          </div>
+        </div>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi">
-          <div class="label">Ore mese selezionato</div>
-          <div class="value" id="home-total-hours">0 h</div>
+      <div class="notice-card">
+        <div class="notice-icon">⚠️</div>
+        <div style="flex:1;">
+          <div class="notice-top">
+            <span class="notice-tag">Avviso Direzione</span>
+            <span class="notice-date">Dicembre</span>
+          </div>
+          <div class="notice-title">Chiusura Festività Natalizie</div>
+          <div class="notice-body">
+            I cantieri saranno chiusi dal 24 Dicembre al 6 Gennaio. Rientro previsto giovedì 7 Gennaio alle ore 07:30.
+          </div>
         </div>
-        <div class="kpi">
-          <div class="label">Documenti</div>
-          <div class="value" id="home-total-docs">4</div>
-        </div>
-      </div>
-
-      <div class="card" id="admin-panel" style="display:none; border-color: var(--accent);">
-        <h2>Pannello Admin <span class="badge">Ufficio</span></h2>
-        <p class="muted" style="margin-bottom:12px;">Carica una nuova busta paga o CU per i dipendenti (simulazione demo).</p>
-        <div class="form-group">
-          <label>Titolo documento</label>
-          <input type="text" id="admin-doc-title" placeholder="Es. Busta Paga Dicembre 2026" />
-        </div>
-        <div class="form-group">
-          <label>Tipo</label>
-          <select id="admin-doc-type">
-            <option value="busta">Busta Paga</option>
-            <option value="cu">Certificazione Unica (CU)</option>
-          </select>
-        </div>
-        <button class="btn full" onclick="addDemoDoc()">Pubblica Documento</button>
       </div>
 
       <div class="card">
-        <h2>Avvisi Recenti</h2>
-        <div class="list-item">
-          <div>
-            <div class="item-title">Chiusura festività</div>
-            <div class="item-sub">Cantieri chiusi dal 24 Dicembre al 6 Gennaio</div>
-          </div>
-          <span class="badge">Nuovo</span>
+        <div class="card-head">
+          <h2>Ultima busta paga</h2>
+          <button class="link-btn" onclick="switchTabByName('docs')">Vedi tutte &gt;</button>
         </div>
-        <div class="list-item">
-          <div>
-            <div class="item-title">Corso Sicurezza 81/08</div>
-            <div class="item-sub">Aggiornamento previsto per il 15 Gennaio</div>
-          </div>
-          <span class="badge ok">Info</span>
+        <div id="latest-payslip"></div>
+      </div>
+
+      <div class="card" id="admin-card" style="display:none; border-color: var(--amber);">
+        <div class="card-head">
+          <h2>Impostazioni Profilo &amp; Cantiere</h2>
         </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome intestatario</label>
+            <input type="text" id="profile-name" value="Ardian Berisha" />
+          </div>
+          <div class="form-group">
+            <label>Cantiere attivo</label>
+            <input type="text" id="profile-site" value="Residenza Parco Nord" />
+          </div>
+        </div>
+        <button class="btn amber full" onclick="saveProfile()">Salva Profilo</button>
       </div>
     </section>
 
-    <!-- VIEW: DOCUMENTI -->
+    <!-- BUSTE & CU -->
     <section id="view-docs" class="view">
       <div class="card">
-        <h2>Buste Paga &amp; CU</h2>
-        <div class="filters">
-          <button class="chip active" onclick="filterDocs('all', this)">Tutti</button>
-          <button class="chip" onclick="filterDocs('busta', this)">Buste Paga</button>
-          <button class="chip" onclick="filterDocs('cu', this)">CU / CUD</button>
+        <div class="card-head"><h2>Carica Busta Paga / CU (PDF)</h2></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Titolo (es. Novembre 2026)</label>
+            <input type="text" id="pdf-title" placeholder="Es. Dicembre 2026" />
+          </div>
+          <div class="form-group">
+            <label>Netto stimato (€, opz.)</label>
+            <input type="text" id="pdf-net" placeholder="Es. 1.845,00" />
+          </div>
         </div>
-        <div id="docs-list"></div>
+        <div class="form-group">
+          <label>Seleziona file PDF</label>
+          <input type="file" id="pdf-file" accept="application/pdf" />
+        </div>
+        <button class="btn amber full" onclick="savePdf()">Salva PDF sul telefono</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Archivio PDF</h2></div>
+        <div id="pdfs-list"></div>
       </div>
     </section>
 
-    <!-- VIEW: ORE -->
+    <!-- ORE -->
     <section id="view-hours" class="view">
       <div class="card">
-        <h2>Registra Ore Cantiere</h2>
+        <div class="card-head"><h2>Registra Turno</h2></div>
         <div class="form-row">
           <div class="form-group">
             <label>Data</label>
             <input type="date" id="hour-date" />
           </div>
           <div class="form-group">
-            <label>Ore lavorate</label>
-            <input type="number" id="hour-amount" min="0.5" max="24" step="0.5" value="8" />
+            <label>Cantiere</label>
+            <input type="text" id="hour-site" placeholder="Es. Residenza Parco Nord" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ore ordinarie</label>
+            <input type="number" id="hour-normal" min="0" max="24" step="0.5" value="8" />
+          </div>
+          <div class="form-group">
+            <label>Straordinari</label>
+            <input type="number" id="hour-ot" min="0" max="16" step="0.5" value="0" />
           </div>
         </div>
         <div class="form-group">
-          <label>Cantiere</label>
-          <input type="text" id="hour-site" placeholder="Es. Via Roma 14, Milano" />
+          <label>Note</label>
+          <input type="text" id="hour-note" placeholder="Es. Gettata, trasferta, pioggia..." />
         </div>
-        <div class="form-group">
-          <label>Note (opzionale)</label>
-          <input type="text" id="hour-note" placeholder="Es. Straordinario, gettata, pioggia..." />
-        </div>
-        <button class="btn full" onclick="addHours()">Salva Turno in Tabella</button>
+        <button class="btn amber full" onclick="addShift()">Salva in Tabella</button>
       </div>
 
       <div class="card">
-        <h2>
-          <span>Tabella Mensile Ore</span>
-          <span class="badge ok" id="hours-badge">0 h</span>
-        </h2>
-
-        <div class="table-controls">
-          <input type="month" id="month-filter" onchange="renderHours()" />
-          <button class="btn sm secondary" onclick="exportMonthCsv()">Esporta Excel (CSV)</button>
+        <div class="card-head">
+          <h2>Tabella Mensile Ore</h2>
+          <div class="table-bar" style="margin:0;">
+            <input type="month" id="month-filter" onchange="renderAll()" />
+            <button class="btn soft sm" onclick="exportCsv()">Esporta CSV</button>
+          </div>
         </div>
-
         <div class="table-wrap">
           <table>
             <thead>
@@ -266,15 +355,17 @@
                 <th>Giorno</th>
                 <th>Cantiere</th>
                 <th class="num">Ore</th>
+                <th class="num">Straord.</th>
                 <th>Note</th>
                 <th></th>
               </tr>
             </thead>
-            <tbody id="hours-tbody"></tbody>
+            <tbody id="shifts-tbody"></tbody>
             <tfoot>
               <tr>
                 <td colspan="3">TOTALE MESE</td>
-                <td class="num" id="hours-tfoot-total">0 h</td>
+                <td class="num" id="tfoot-normal">0 h</td>
+                <td class="num" id="tfoot-ot">0 h</td>
                 <td colspan="2"></td>
               </tr>
             </tfoot>
@@ -283,103 +374,55 @@
       </div>
     </section>
 
-    <!-- VIEW: INFO -->
+    <!-- INFO -->
     <section id="view-info" class="view">
       <div class="card">
-        <h2>Contatti Aziendali</h2>
-        <div class="list-item">
-          <div>
-            <div class="item-title">Ufficio Amministrazione</div>
-            <div class="item-sub">Lun - Ven • 08:30 - 17:30</div>
-          </div>
-          <span class="badge ok">Attivo</span>
-        </div>
-        <div class="list-item">
-          <div>
-            <div class="item-title">Responsabile Sicurezza</div>
-            <div class="item-sub">Per emergenze e DPI di cantiere</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Richiedi Ferie o Permesso</h2>
-        <div class="form-group">
-          <label>Periodo / Data</label>
-          <input type="text" id="leave-date" placeholder="Es. 12 - 14 Febbraio" />
-        </div>
-        <div class="form-group">
-          <label>Note</label>
-          <textarea id="leave-note" rows="2" placeholder="Motivo della richiesta..."></textarea>
-        </div>
-        <button class="btn full secondary" onclick="sendLeave()">Invia Richiesta (Demo)</button>
+        <div class="card-head"><h2>Backup Dati</h2></div>
+        <p class="payslip-sub" style="margin-bottom:12px;">
+          Esporta un file JSON con tutti i turni e il profilo. I PDF restano salvati in IndexedDB sul telefono.
+        </p>
+        <button class="btn full" style="margin-bottom:8px;" onclick="exportBackup()">Scarica backup JSON</button>
+        <label for="import-json" class="btn soft full" style="display:block; text-align:center;">Ripristina backup JSON</label>
+        <input type="file" id="import-json" accept="application/json" style="display:none;" onchange="importBackup(event)" />
       </div>
     </section>
   </main>
 
   <nav>
-    <button class="nav-btn active" onclick="switchTab('home', this)">
-      <span class="icon">🏠</span><span>Home</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('docs', this)">
-      <span class="icon">📄</span><span>Buste &amp; CU</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('hours', this)">
-      <span class="icon">⏱️</span><span>Ore</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('info', this)">
-      <span class="icon">ℹ️</span><span>Info</span>
-    </button>
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home', this)">🏠<span>Home</span></button>
+    <button class="nav-btn" data-tab="docs" onclick="switchTab('docs', this)">📄<span>Buste &amp; CU</span></button>
+    <button class="nav-btn" data-tab="hours" onclick="switchTab('hours', this)">⏱️<span>Ore</span></button>
+    <button class="nav-btn" data-tab="info" onclick="switchTab('info', this)">ℹ️<span>Info</span></button>
   </nav>
 
-  <div id="toast">Salvato!</div>
+  <div id="toast">Salvato</div>
 
   <script>
-    const SHIFTS_KEY = 'fj_costruzioni_shifts_v2';
+    const SHIFTS_KEY = 'ab_shifts_v1';
+    const PROFILE_KEY = 'ab_profile_v1';
+    const DB_NAME = 'ab_pdf_db';
+    const STORE_NAME = 'pdfs';
     const DAYS_IT = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
 
-    let currentFilter = 'all';
-    const docs = [
-      { title: 'Busta Paga Novembre 2026', type: 'busta', date: '10 Dic 2026', size: '240 KB' },
-      { title: 'Busta Paga Ottobre 2026', type: 'busta', date: '10 Nov 2026', size: '235 KB' },
-      { title: 'Busta Paga Settembre 2026', type: 'busta', date: '10 Ott 2026', size: '238 KB' },
-      { title: 'Certificazione Unica (CU) 2026', type: 'cu', date: '16 Mar 2026', size: '410 KB' }
-    ];
-
-    function getShifts() {
-      try {
-        const raw = localStorage.getItem(SHIFTS_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch {}
-      return [];
-    }
-
-    function setShifts(list) {
-      localStorage.setItem(SHIFTS_KEY, JSON.stringify(list));
-    }
-
-    function getDayName(isoDate) {
-      if (!isoDate) return '-';
-      const parts = isoDate.split('-').map(Number);
-      if (parts.length !== 3) return '-';
-      const d = new Date(parts[0], parts[1] - 1, parts[2]);
-      return DAYS_IT[d.getDay()];
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(() => (el.style.display = 'none'), 2200);
     }
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
-      setTimeout(() => t.style.display = 'none', 2500);
+    function switchTabByName(name) {
+      const btn = document.querySelector(`.nav-btn[data-tab="${name}"]`);
+      if (btn) switchTab(name, btn);
     }
 
-    function switchTab(id, btn) {
+    function switchTab(name, btn) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + id).classList.add('active');
+      document.getElementById('view-' + name).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
@@ -388,140 +431,264 @@
       document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const isAdmin = role === 'admin';
-      document.getElementById('admin-panel').style.display = isAdmin ? 'block' : 'none';
-      document.getElementById('role-label').textContent = isAdmin ? 'Amministratore • Locale' : 'Dipendente • Locale';
-      document.getElementById('welcome-title').textContent = isAdmin ? 'Modalità Amministratore' : 'Ciao, Mario Rossi';
-      document.getElementById('welcome-sub').textContent = isAdmin
-        ? 'Gestione documenti aziendali e avvisi F&J COSTRUZIONI'
-        : 'Area riservata dipendenti • Registro ore salvato sul dispositivo';
+      document.getElementById('admin-card').style.display = isAdmin ? 'block' : 'none';
+      document.getElementById('header-user-role').textContent = isAdmin ? 'Admin / Gestione' : 'Operaio / Diario';
     }
 
-    function renderDocs() {
-      const list = document.getElementById('docs-list');
-      const filtered = currentFilter === 'all' ? docs : docs.filter(d => d.type === currentFilter);
-      list.innerHTML = filtered.map(d => `
-        <div class="list-item">
-          <div>
-            <div class="item-title">${d.title}</div>
-            <div class="item-sub">${d.date} • PDF (${d.size})</div>
-          </div>
-          <button class="btn sm secondary" onclick="showToast('Anteprima PDF demo: ${d.title}')">Apri</button>
-        </div>
-      `).join('');
-      document.getElementById('home-total-docs').textContent = docs.length;
+    function getProfile() {
+      try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}'); } catch { return {}; }
     }
 
-    function filterDocs(type, chip) {
-      currentFilter = type;
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      renderDocs();
+    function saveProfile() {
+      const name = document.getElementById('profile-name').value.trim() || 'Ardian Berisha';
+      const site = document.getElementById('profile-site').value.trim() || 'Residenza Parco Nord';
+      localStorage.setItem(PROFILE_KEY, JSON.stringify({ name, site }));
+      applyProfile();
+      toast('Profilo salvato');
     }
 
-    function addDemoDoc() {
-      const title = document.getElementById('admin-doc-title').value.trim();
-      const type = document.getElementById('admin-doc-type').value;
-      if (!title) return showToast('Inserisci un titolo!');
-      docs.unshift({ title, type, date: 'Oggi', size: '250 KB' });
-      document.getElementById('admin-doc-title').value = '';
-      renderDocs();
-      showToast('Documento pubblicato!');
+    function applyProfile() {
+      const p = getProfile();
+      const name = p.name || 'Ardian Berisha';
+      const site = p.site || 'Residenza Parco Nord';
+      document.getElementById('profile-name').value = name;
+      document.getElementById('profile-site').value = site;
+      document.getElementById('header-user-name').textContent = name;
+      document.getElementById('hero-name').textContent = name;
+      document.getElementById('hero-site-name').textContent = site;
+      const parts = name.split(/\s+/);
+      document.getElementById('avatar-initials').textContent = ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || 'AB';
     }
 
-    function renderHours() {
-      const month = document.getElementById('month-filter').value;
-      const all = getShifts();
-      const filtered = all
-        .filter(s => !month || s.date.startsWith(month))
-        .sort((a, b) => a.date.localeCompare(b.date));
-
-      const tbody = document.getElementById('hours-tbody');
-      if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="muted" style="text-align:center; padding:16px;">Nessun turno registrato in questo mese.</td></tr>';
-      } else {
-        tbody.innerHTML = filtered.map(s => `
-          <tr>
-            <td class="nowrap">${s.date}</td>
-            <td class="nowrap">${getDayName(s.date)}</td>
-            <td>${escapeHtml(s.site)}</td>
-            <td class="num">${s.hours} h</td>
-            <td>${escapeHtml(s.note || '-')}</td>
-            <td class="nowrap">
-              <button class="btn sm danger" onclick="deleteShift(${s.id})" title="Elimina">✕</button>
-            </td>
-          </tr>
-        `).join('');
-      }
-
-      const total = filtered.reduce((acc, s) => acc + Number(s.hours || 0), 0);
-      document.getElementById('home-total-hours').textContent = total + ' h';
-      document.getElementById('hours-badge').textContent = total + ' h';
-      document.getElementById('hours-tfoot-total').textContent = total + ' h';
+    function getShifts() {
+      try { return JSON.parse(localStorage.getItem(SHIFTS_KEY) || '[]'); } catch { return []; }
     }
 
-    function addHours() {
+    function setShifts(list) {
+      localStorage.setItem(SHIFTS_KEY, JSON.stringify(list));
+    }
+
+    function getDayName(isoDate) {
+      const p = (isoDate || '').split('-').map(Number);
+      if (p.length !== 3) return '-';
+      return DAYS_IT[new Date(p[0], p[1] - 1, p[2]).getDay()];
+    }
+
+    function addShift() {
       const date = document.getElementById('hour-date').value;
-      const site = document.getElementById('hour-site').value.trim();
-      const hours = Number(document.getElementById('hour-amount').value);
+      const site = document.getElementById('hour-site').value.trim() || document.getElementById('profile-site').value.trim() || 'Cantiere';
+      const normal = Number(document.getElementById('hour-normal').value || 0);
+      const ot = Number(document.getElementById('hour-ot').value || 0);
       const note = document.getElementById('hour-note').value.trim();
-      if (!date || !site || !hours || hours <= 0) return showToast('Inserisci data, cantiere e ore');
+      if (!date || (normal <= 0 && ot <= 0)) return toast('Inserisci data e ore');
 
-      const shifts = getShifts();
-      shifts.push({ id: Date.now(), date, site, hours, note });
-      setShifts(shifts);
+      const list = getShifts();
+      list.push({ id: Date.now(), date, site, normal, ot, note });
+      setShifts(list);
 
-      document.getElementById('hour-site').value = '';
       document.getElementById('hour-note').value = '';
       document.getElementById('month-filter').value = date.slice(0, 7);
-      renderHours();
-      showToast('Turno salvato (+' + hours + ' h)');
+      renderAll();
+      toast('Turno salvato');
     }
 
     function deleteShift(id) {
       setShifts(getShifts().filter(s => s.id !== id));
-      renderHours();
-      showToast('Turno eliminato');
+      renderAll();
+      toast('Turno eliminato');
     }
 
-    function exportMonthCsv() {
+    function renderShifts() {
       const month = document.getElementById('month-filter').value;
       const rows = getShifts()
         .filter(s => !month || s.date.startsWith(month))
         .sort((a, b) => a.date.localeCompare(b.date));
 
-      if (!rows.length) return showToast('Nessun turno da esportare');
+      const tbody = document.getElementById('shifts-tbody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:16px;">Nessun turno nel mese selezionato.</td></tr>';
+      } else {
+        tbody.innerHTML = rows.map(s => `
+          <tr>
+            <td class="nowrap">${s.date}</td>
+            <td class="nowrap">${getDayName(s.date)}</td>
+            <td>${escapeHtml(s.site)}</td>
+            <td class="num">${s.normal || 0} h</td>
+            <td class="num" style="color:var(--amber-ink);">${s.ot || 0} h</td>
+            <td>${escapeHtml(s.note || '-')}</td>
+            <td class="nowrap"><button class="btn danger sm" onclick="deleteShift(${s.id})">✕</button></td>
+          </tr>
+        `).join('');
+      }
 
-      const total = rows.reduce((sum, s) => sum + Number(s.hours || 0), 0);
-      let csv = 'Data;Giorno;Cantiere;Ore;Note\n';
-      rows.forEach(s => {
-        const cleanSite = String(s.site || '').replace(/"/g, '""');
-        const cleanNote = String(s.note || '').replace(/"/g, '""');
-        csv += `${s.date};${getDayName(s.date)};"${cleanSite}";${s.hours};"${cleanNote}"\n`;
-      });
-      csv += `;;;;\nTOTALE MESE;;;${total};\n`;
+      const totNormal = rows.reduce((a, b) => a + Number(b.normal || 0), 0);
+      const totOt = rows.reduce((a, b) => a + Number(b.ot || 0), 0);
 
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `fj-ore-${month || 'tutto'}.csv`;
-      a.click();
-      showToast('Tabella CSV scaricata');
+      document.getElementById('tfoot-normal').textContent = totNormal + ' h';
+      document.getElementById('tfoot-ot').textContent = totOt + ' h';
+      document.getElementById('hero-hours').innerHTML = `${totNormal}<span>h</span>`;
+      document.getElementById('hero-ot').innerHTML = `${totOt}<span>h</span>`;
+      document.getElementById('hero-month-label').textContent = month ? `Ore ${month}` : 'Ore Mese';
     }
 
-    function sendLeave() {
-      const date = document.getElementById('leave-date').value.trim();
-      if (!date) return showToast('Indica una data o periodo');
-      document.getElementById('leave-date').value = '';
-      document.getElementById('leave-note').value = '';
-      showToast('Richiesta inviata (Demo)');
+    function openDb() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function savePdf() {
+      const input = document.getElementById('pdf-file');
+      const file = input.files[0];
+      if (!file) return toast('Seleziona un PDF');
+      const title = document.getElementById('pdf-title').value.trim() || file.name;
+      const net = document.getElementById('pdf-net').value.trim();
+      const buffer = await file.arrayBuffer();
+
+      const db = await openDb();
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put({
+        id: Date.now(),
+        title,
+        net,
+        addedAt: new Date().toISOString().slice(0, 10),
+        data: buffer
+      });
+      await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+
+      input.value = '';
+      document.getElementById('pdf-title').value = '';
+      document.getElementById('pdf-net').value = '';
+      renderPdfs();
+      toast('PDF salvato');
+    }
+
+    async function listPdfs() {
+      const db = await openDb();
+      return new Promise((resolve, reject) => {
+        const req = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve(req.result.sort((a, b) => b.id - a.id));
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function openPdf(id) {
+      const db = await openDb();
+      const item = await new Promise((resolve, reject) => {
+        const req = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).get(id);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      if (!item) return;
+      const url = URL.createObjectURL(new Blob([item.data], { type: 'application/pdf' }));
+      window.open(url, '_blank');
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+
+    async function deletePdf(id) {
+      const db = await openDb();
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).delete(id);
+      await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+      renderPdfs();
+      toast('PDF eliminato');
+    }
+
+    async function renderPdfs() {
+      const items = await listPdfs();
+      const latestEl = document.getElementById('latest-payslip');
+      const listEl = document.getElementById('pdfs-list');
+
+      if (!items.length) {
+        latestEl.innerHTML = `<div class="payslip-sub">Nessuna busta paga caricata. Vai su <strong>Buste &amp; CU</strong> per salvare il tuo primo PDF.</div>`;
+        listEl.innerHTML = `<div class="payslip-sub">Nessun PDF salvato.</div>`;
+        return;
+      }
+
+      const top = items[0];
+      latestEl.innerHTML = `
+        <div class="payslip-row">
+          <div class="payslip-left">
+            <div class="payslip-icon">PDF</div>
+            <div>
+              <div class="payslip-title">${escapeHtml(top.title)}</div>
+              <div class="payslip-sub">Caricata il ${top.addedAt}${top.net ? ` • Netto € ${escapeHtml(top.net)}` : ''}</div>
+            </div>
+          </div>
+          <button class="btn sm" onclick="openPdf(${top.id})">Apri</button>
+        </div>
+      `;
+
+      listEl.innerHTML = items.map(p => `
+        <div class="list-item">
+          <div>
+            <div class="payslip-title">${escapeHtml(p.title)}</div>
+            <div class="payslip-sub">${p.addedAt}${p.net ? ` • Netto € ${escapeHtml(p.net)}` : ''}</div>
+          </div>
+          <div class="actions">
+            <button class="btn sm" onclick="openPdf(${p.id})">Apri</button>
+            <button class="btn danger sm" onclick="deletePdf(${p.id})">Elimina</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function exportCsv() {
+      const month = document.getElementById('month-filter').value;
+      const rows = getShifts().filter(s => !month || s.date.startsWith(month)).sort((a, b) => a.date.localeCompare(b.date));
+      if (!rows.length) return toast('Nessun turno da esportare');
+      let csv = 'Data;Giorno;Cantiere;Ore;Straordinari;Note\n';
+      rows.forEach(s => {
+        csv += `${s.date};${getDayName(s.date)};"${String(s.site).replace(/"/g, '""')}";${s.normal || 0};${s.ot || 0};"${String(s.note || '').replace(/"/g, '""')}"\n`;
+      });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `ardian-ore-${month || 'tutto'}.csv`;
+      a.click();
+      toast('CSV scaricato');
+    }
+
+    function exportBackup() {
+      const payload = { profile: getProfile(), shifts: getShifts() };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+      a.download = 'backup-ardian-berisha.json';
+      a.click();
+      toast('Backup esportato');
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.profile) localStorage.setItem(PROFILE_KEY, JSON.stringify(parsed.profile));
+          if (Array.isArray(parsed.shifts)) setShifts(parsed.shifts);
+          applyProfile();
+          renderAll();
+          toast('Backup ripristinato');
+        } catch {
+          toast('File non valido');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderAll() {
+      renderShifts();
+      renderPdfs();
     }
 
     const now = new Date();
     document.getElementById('hour-date').valueAsDate = now;
     document.getElementById('month-filter').value = now.toISOString().slice(0, 7);
-
-    renderDocs();
-    renderHours();
+    applyProfile();
+    renderAll();
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
