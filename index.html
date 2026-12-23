@@ -80,4 +80,335 @@
 
     .badge {
       font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 12px;
-      background: rgba(245,158,11,0.15); color: var(--
+      background: rgba(245,158,11,0.15); color: var(--accent);
+    }
+    .badge.ok { background: rgba(16,185,129,0.15); color: var(--success); }
+
+    /* Buttons & Inputs */
+    .btn {
+      background: var(--accent); color: #0f172a; border: none; border-radius: 10px;
+      padding: 10px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn.full { width: 100%; padding: 12px; font-size: 14px; }
+    .btn.secondary { background: var(--surface-light); color: var(--text); }
+    .btn.sm { padding: 6px 10px; font-size: 12px; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+      padding: 10px 12px; font-size: 14px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+    /* Filters */
+    .filters { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; }
+    .chip {
+      background: var(--surface); color: var(--muted); border: 1px solid rgba(255,255,255,0.1);
+      padding: 6px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; white-space: nowrap;
+    }
+    .chip.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
+
+    /* Bottom Nav */
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--surface); border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: space-around; padding: 8px 4px 12px; z-index: 30;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 600; cursor: pointer; flex: 1;
+    }
+    .nav-btn .icon { font-size: 18px; }
+    .nav-btn.active { color: var(--accent); }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+      background: var(--success); color: #052e16; font-weight: 700; font-size: 13px;
+      padding: 10px 16px; border-radius: 20px; display: none; z-index: 50;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo">F&amp;J</div>
+      <div class="brand-text">
+        <h1>F&amp;J COSTRUZIONI</h1>
+        <span id="role-label">Dipendente • Demo</span>
+      </div>
+    </div>
+    <div class="role-toggle">
+      <button class="role-btn active" onclick="setRole('dipendente', this)">Operaio</button>
+      <button class="role-btn" onclick="setRole('admin', this)">Admin</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW: HOME -->
+    <section id="view-home" class="view active">
+      <div class="card">
+        <h2 id="welcome-title">Ciao, Mario Rossi</h2>
+        <p class="muted" id="welcome-sub">Area riservata dipendenti • Cantiere attuale: Via Roma 14</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="label">Ore questo mese</div>
+          <div class="value" id="home-total-hours">128 h</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Documenti</div>
+          <div class="value" id="home-total-docs">4</div>
+        </div>
+      </div>
+
+      <div class="card" id="admin-panel" style="display:none; border-color: var(--accent);">
+        <h2>Pannello Admin <span class="badge">Ufficio</span></h2>
+        <p class="muted" style="margin-bottom:12px;">Carica una nuova busta paga o CU per i dipendenti (simulazione demo).</p>
+        <div class="form-group">
+          <label>Titolo documento</label>
+          <input type="text" id="admin-doc-title" placeholder="Es. Busta Paga Dicembre 2026" />
+        </div>
+        <div class="form-group">
+          <label>Tipo</label>
+          <select id="admin-doc-type">
+            <option value="busta">Busta Paga</option>
+            <option value="cu">Certificazione Unica (CU)</option>
+          </select>
+        </div>
+        <button class="btn full" onclick="addDemoDoc()">Pubblica Documento</button>
+      </div>
+
+      <div class="card">
+        <h2>Avvisi Recenti</h2>
+        <div class="list-item">
+          <div>
+            <div class="item-title">Chiusura festività</div>
+            <div class="item-sub">Cantieri chiusi dal 24 Dicembre al 6 Gennaio</div>
+          </div>
+          <span class="badge">Nuovo</span>
+        </div>
+        <div class="list-item">
+          <div>
+            <div class="item-title">Corso Sicurezza 81/08</div>
+            <div class="item-sub">Aggiornamento previsto per il 15 Gennaio</div>
+          </div>
+          <span class="badge ok">Info</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: DOCUMENTI -->
+    <section id="view-docs" class="view">
+      <div class="card">
+        <h2>Buste Paga &amp; CU</h2>
+        <div class="filters">
+          <button class="chip active" onclick="filterDocs('all', this)">Tutti</button>
+          <button class="chip" onclick="filterDocs('busta', this)">Buste Paga</button>
+          <button class="chip" onclick="filterDocs('cu', this)">CU / CUD</button>
+        </div>
+        <div id="docs-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: ORE -->
+    <section id="view-hours" class="view">
+      <div class="card">
+        <h2>Registra Ore Cantiere</h2>
+        <div class="form-group">
+          <label>Data</label>
+          <input type="date" id="hour-date" />
+        </div>
+        <div class="form-group">
+          <label>Cantiere</label>
+          <input type="text" id="hour-site" placeholder="Es. Via Roma 14, Milano" />
+        </div>
+        <div class="form-group">
+          <label>Ore lavorate</label>
+          <input type="number" id="hour-amount" min="1" max="16" value="8" />
+        </div>
+        <button class="btn full" onclick="addHours()">Salva Turno</button>
+      </div>
+
+      <div class="card">
+        <h2>Riepilogo Turni <span class="badge ok" id="hours-badge">128 h</span></h2>
+        <div id="hours-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: INFO -->
+    <section id="view-info" class="view">
+      <div class="card">
+        <h2>Contatti Aziendali</h2>
+        <div class="list-item">
+          <div>
+            <div class="item-title">Ufficio Amministrazione</div>
+            <div class="item-sub">Lun - Ven • 08:30 - 17:30</div>
+          </div>
+          <span class="badge ok">Attivo</span>
+        </div>
+        <div class="list-item">
+          <div>
+            <div class="item-title">Responsabile Sicurezza</div>
+            <div class="item-sub">Per emergenze e DPI di cantiere</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Richiedi Ferie o Permesso</h2>
+        <div class="form-group">
+          <label>Periodo / Data</label>
+          <input type="text" id="leave-date" placeholder="Es. 12 - 14 Febbraio" />
+        </div>
+        <div class="form-group">
+          <label>Note</label>
+          <textarea id="leave-note" rows="2" placeholder="Motivo della richiesta..."></textarea>
+        </div>
+        <button class="btn full secondary" onclick="sendLeave()">Invia Richiesta (Demo)</button>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="nav-btn active" onclick="switchTab('home', this)">
+      <span class="icon">🏠</span><span>Home</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('docs', this)">
+      <span class="icon">📄</span><span>Buste &amp; CU</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('hours', this)">
+      <span class="icon">⏱️</span><span>Ore</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('info', this)">
+      <span class="icon">ℹ️</span><span>Info</span>
+    </button>
+  </nav>
+
+  <div id="toast">Salvato!</div>
+
+  <script>
+    let currentFilter = 'all';
+    const docs = [
+      { title: 'Busta Paga Novembre 2026', type: 'busta', date: '10 Dic 2026', size: '240 KB' },
+      { title: 'Busta Paga Ottobre 2026', type: 'busta', date: '10 Nov 2026', size: '235 KB' },
+      { title: 'Busta Paga Settembre 2026', type: 'busta', date: '10 Ott 2026', size: '238 KB' },
+      { title: 'Certificazione Unica (CU) 2026', type: 'cu', date: '16 Mar 2026', size: '410 KB' }
+    ];
+    const shifts = [
+      { date: '2026-12-22', site: 'Via Roma 14', hours: 8 },
+      { date: '2026-12-21', site: 'Via Roma 14', hours: 8 },
+      { date: '2026-12-20', site: 'Piazza Verdi 3', hours: 8 }
+    ];
+    let baseMonthlyHours = 104; // ore precedenti nel mese
+
+    document.getElementById('hour-date').valueAsDate = new Date();
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2500);
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function setRole(role, btn) {
+      document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const isAdmin = role === 'admin';
+      document.getElementById('admin-panel').style.display = isAdmin ? 'block' : 'none';
+      document.getElementById('role-label').textContent = isAdmin ? 'Amministratore • Demo' : 'Dipendente • Demo';
+      document.getElementById('welcome-title').textContent = isAdmin ? 'Modalità Amministratore' : 'Ciao, Mario Rossi';
+      document.getElementById('welcome-sub').textContent = isAdmin
+        ? 'Gestione documenti aziendali e avvisi F&J COSTRUZIONI'
+        : 'Area riservata dipendenti • Cantiere attuale: Via Roma 14';
+    }
+
+    function renderDocs() {
+      const list = document.getElementById('docs-list');
+      const filtered = currentFilter === 'all' ? docs : docs.filter(d => d.type === currentFilter);
+      list.innerHTML = filtered.map(d => `
+        <div class="list-item">
+          <div>
+            <div class="item-title">${d.title}</div>
+            <div class="item-sub">${d.date} • PDF (${d.size})</div>
+          </div>
+          <button class="btn sm secondary" onclick="showToast('Anteprima PDF demo: ${d.title}')">Apri</button>
+        </div>
+      `).join('');
+      document.getElementById('home-total-docs').textContent = docs.length;
+    }
+
+    function filterDocs(type, chip) {
+      currentFilter = type;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      renderDocs();
+    }
+
+    function addDemoDoc() {
+      const title = document.getElementById('admin-doc-title').value.trim();
+      const type = document.getElementById('admin-doc-type').value;
+      if (!title) return showToast('Inserisci un titolo!');
+      docs.unshift({ title, type, date: 'Oggi', size: '250 KB' });
+      document.getElementById('admin-doc-title').value = '';
+      renderDocs();
+      showToast('Documento pubblicato!');
+    }
+
+    function renderHours() {
+      const list = document.getElementById('hours-list');
+      list.innerHTML = shifts.map(s => `
+        <div class="list-item">
+          <div>
+            <div class="item-title">${s.site}</div>
+            <div class="item-sub">${s.date}</div>
+          </div>
+          <span class="badge">${s.hours} h</span>
+        </div>
+      `).join('');
+      const total = baseMonthlyHours + shifts.reduce((acc, s) => acc + Number(s.hours), 0);
+      document.getElementById('home-total-hours').textContent = total + ' h';
+      document.getElementById('hours-badge').textContent = total + ' h';
+    }
+
+    function addHours() {
+      const date = document.getElementById('hour-date').value;
+      const site = document.getElementById('hour-site').value.trim() || 'Cantiere principale';
+      const hours = Number(document.getElementById('hour-amount').value);
+      if (!date || hours <= 0) return showToast('Inserisci dati validi');
+      shifts.unshift({ date, site, hours });
+      document.getElementById('hour-site').value = '';
+      renderHours();
+      showToast('Turno aggiunto (+' + hours + ' h)');
+    }
+
+    function sendLeave() {
+      const date = document.getElementById('leave-date').value.trim();
+      if (!date) return showToast('Indica una data o periodo');
+      document.getElementById('leave-date').value = '';
+      document.getElementById('leave-note').value = '';
+      showToast('Richiesta inviata (Demo)');
+    }
+
+    renderDocs();
+    renderHours();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
