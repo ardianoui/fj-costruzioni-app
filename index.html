@@ -7,7 +7,7 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f172a" />
   <link rel="apple-touch-icon" href="icon-512.png" />
-  
+  <style>
     :root {
       --navy: #0f172a;
       --navy-2: #1e293b;
@@ -19,13 +19,12 @@
       --amber-soft: #fef3c7;
       --amber-ink: #92400e;
       --border: #e2e8f0;
-      --ok: #10b981;
       --danger: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--ink); padding-bottom: 84px; min-height: 100vh; }
+    body { background: var(--bg); color: var(--ink); padding-bottom: 88px; min-height: 100vh; }
 
-    /* TOP BAR SCURA COME MOCKUP */
+    /* TOP BAR */
     .topbar {
       background: var(--navy); color: #fff; padding: 14px 16px 16px;
       position: sticky; top: 0; z-index: 25;
@@ -78,7 +77,7 @@
     .view.active { display: block; animation: fade 0.18s ease; }
     @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* HERO CARD SCURA */
+    /* HERO CARD */
     .hero-card {
       background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
       color: #fff; border-radius: 20px; padding: 20px; margin-bottom: 14px;
@@ -86,7 +85,16 @@
     }
     .hero-greet { font-size: 13px; color: #cbd5e1; }
     .hero-name { font-size: 26px; font-weight: 800; margin-top: 2px; letter-spacing: -0.4px; }
-    .hero-site { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #fbbf24; margin-top: 6px; font-weight: 600; }
+    .hero-site { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #fbbf24; margin-top: 8px; font-weight: 700; }
+
+    .site-picker {
+      display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center;
+    }
+    .site-picker select, .site-picker input {
+      background: rgba(15,23,42,0.75); color: #fff;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 10px;
+      padding: 8px 10px; font-size: 12px; flex: 1; min-width: 140px;
+    }
 
     .hero-kpis {
       display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px;
@@ -113,14 +121,39 @@
     .notice-title { font-size: 16px; font-weight: 800; color: var(--ink); margin-top: 2px; }
     .notice-body { font-size: 13px; color: #334155; line-height: 1.45; margin-top: 6px; }
 
-    /* CARD CHIARE */
+    /* CARDS & FORM */
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 18px;
       padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(15,23,42,0.04);
     }
-    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .card-head h2 { font-size: 16px; font-weight: 800; }
     .link-btn { background: none; border: none; color: var(--amber-ink); font-weight: 700; font-size: 13px; cursor: pointer; }
+
+    .form-stack { display: flex; flex-direction: column; gap: 14px; }
+    .form-group { min-width: 0; }
+    .form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+    .hours-spacer { margin-top: 8px; padding-top: 14px; border-top: 1px dashed var(--border); }
+
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; background: #f8fafc; color: var(--ink);
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; font-size: 14px;
+      min-width: 0; max-width: 100%;
+    }
+    input[type="date"] { -webkit-appearance: none; }
+    textarea { min-height: 78px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--navy); background: #fff; }
+
+    .btn {
+      background: var(--navy); color: #fff; border: none; border-radius: 12px;
+      padding: 10px 16px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn.amber { background: var(--amber); color: var(--navy); }
+    .btn.soft { background: #e2e8f0; color: var(--ink); }
+    .btn.danger { background: #fee2e2; color: #991b1b; }
+    .btn.sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
+    .btn.full { width: 100%; padding: 12px; }
 
     .payslip-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -134,27 +167,8 @@
     .payslip-title { font-size: 15px; font-weight: 800; }
     .payslip-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    .btn {
-      background: var(--navy); color: #fff; border: none; border-radius: 12px;
-      padding: 10px 16px; font-weight: 700; font-size: 13px; cursor: pointer;
-    }
-    .btn.amber { background: var(--amber); color: var(--navy); }
-    .btn.soft { background: #e2e8f0; color: var(--ink); }
-    .btn.danger { background: #fee2e2; color: #991b1b; }
-    .btn.sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
-    .btn.full { width: 100%; padding: 12px; }
-
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .form-group { margin-bottom: 11px; }
-    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-    input, select {
-      width: 100%; background: #f8fafc; color: var(--ink);
-      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 14px;
-    }
-    input:focus, select:focus { outline: none; border-color: var(--navy); }
-
     /* TABELLA ORE */
-    .table-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .table-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .table-bar input[type="month"] { width: auto; flex: 1; min-width: 140px; padding: 8px 10px; font-size: 13px; }
     .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
     table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 13px; background: #fff; }
@@ -188,9 +202,6 @@
       background: var(--navy); color: #fff; font-weight: 700; font-size: 13px;
       padding: 10px 16px; border-radius: 999px; display: none; z-index: 60;
     }
-  .form-group { min-width: 0; margin-bottom: 11px; }
-.form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
-input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
   </style>
 </head>
 <body>
@@ -232,6 +243,12 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
         <div class="hero-name" id="hero-name">Ardian Berisha</div>
         <div class="hero-site">📍 Cantiere attivo: <span id="hero-site-name">Residenza Parco Nord</span></div>
 
+        <div class="site-picker">
+          <select id="quick-site-select" onchange="selectActiveSite(this.value)"></select>
+          <input type="text" id="new-site-input" placeholder="Nuovo cantiere..." />
+          <button class="btn amber sm" type="button" onclick="addSiteFromHome()">+ Salva</button>
+        </div>
+
         <div class="hero-kpis">
           <div>
             <div class="hero-kpi-lbl"><span id="hero-month-label">Ore Mese</span><span>🕒</span></div>
@@ -249,12 +266,36 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
         <div style="flex:1;">
           <div class="notice-top">
             <span class="notice-tag">Avviso Direzione</span>
-            <span class="notice-date">Dicembre</span>
+            <span class="notice-date" id="notice-date-view">Dicembre</span>
           </div>
-          <div class="notice-title">Chiusura Festività Natalizie</div>
-          <div class="notice-body">
+          <div class="notice-title" id="notice-title-view">Chiusura Festività Natalizie</div>
+          <div class="notice-body" id="notice-body-view">
             I cantieri saranno chiusi dal 24 Dicembre al 6 Gennaio. Rientro previsto giovedì 7 Gennaio alle ore 07:30.
           </div>
+        </div>
+      </div>
+
+      <!-- MODIFICA RAPIDA AVVISO DIREZIONE -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Modifica Avviso Direzione</h2>
+        </div>
+        <div class="form-stack">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Etichetta / Data</label>
+              <input type="text" id="notice-date-input" placeholder="Es. Dicembre" />
+            </div>
+            <div class="form-group">
+              <label>Titolo</label>
+              <input type="text" id="notice-title-input" placeholder="Es. Nuovo Cantiere" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Messaggio</label>
+            <textarea id="notice-body-input" placeholder="Scrivi l'avviso..."></textarea>
+          </div>
+          <button class="btn amber full" type="button" onclick="saveNotice()">Salva Avviso Direzione</button>
         </div>
       </div>
 
@@ -268,19 +309,21 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
 
       <div class="card" id="admin-card" style="display:none; border-color: var(--amber);">
         <div class="card-head">
-          <h2>Impostazioni Profilo &amp; Cantiere</h2>
+          <h2>Impostazioni Profilo (Admin)</h2>
         </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Nome intestatario</label>
-            <input type="text" id="profile-name" value="Ardian Berisha" />
+        <div class="form-stack">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome intestatario</label>
+              <input type="text" id="profile-name" value="Ardian Berisha" />
+            </div>
+            <div class="form-group">
+              <label>Cantiere attivo</label>
+              <input type="text" id="profile-site" value="Residenza Parco Nord" />
+            </div>
           </div>
-          <div class="form-group">
-            <label>Cantiere attivo</label>
-            <input type="text" id="profile-site" value="Residenza Parco Nord" />
-          </div>
+          <button class="btn amber full" type="button" onclick="saveProfile()">Salva Profilo</button>
         </div>
-        <button class="btn amber full" onclick="saveProfile()">Salva Profilo</button>
       </div>
     </section>
 
@@ -288,21 +331,23 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
     <section id="view-docs" class="view">
       <div class="card">
         <div class="card-head"><h2>Carica Busta Paga / CU (PDF)</h2></div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Titolo (es. Novembre 2026)</label>
-            <input type="text" id="pdf-title" placeholder="Es. Dicembre 2026" />
+        <div class="form-stack">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Titolo (es. Novembre 2026)</label>
+              <input type="text" id="pdf-title" placeholder="Es. Dicembre 2026" />
+            </div>
+            <div class="form-group">
+              <label>Netto stimato (€, opz.)</label>
+              <input type="text" id="pdf-net" placeholder="Es. 1.845,00" />
+            </div>
           </div>
           <div class="form-group">
-            <label>Netto stimato (€, opz.)</label>
-            <input type="text" id="pdf-net" placeholder="Es. 1.845,00" />
+            <label>Seleziona file PDF</label>
+            <input type="file" id="pdf-file" accept="application/pdf" />
           </div>
+          <button class="btn amber full" type="button" onclick="savePdf()">Salva PDF sul telefono</button>
         </div>
-        <div class="form-group">
-          <label>Seleziona file PDF</label>
-          <input type="file" id="pdf-file" accept="application/pdf" />
-        </div>
-        <button class="btn amber full" onclick="savePdf()">Salva PDF sul telefono</button>
       </div>
 
       <div class="card">
@@ -315,39 +360,50 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
     <section id="view-hours" class="view">
       <div class="card">
         <div class="card-head"><h2>Registra Turno</h2></div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Data</label>
-            <input type="date" id="hour-date" />
-          </div>
+        <div class="form-stack">
           <div class="form-group">
             <label>Cantiere</label>
-            <input type="text" id="hour-site" placeholder="Es. Residenza Parco Nord" />
+            <input type="text" id="hour-site" list="sites-datalist" placeholder="Es. Residenza Parco Nord" />
+            <datalist id="sites-datalist"></datalist>
           </div>
-        </div>
-        <div class="form-row">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Data</label>
+              <input type="date" id="hour-date" />
+            </div>
+            <div class="form-group">
+              <label>Cantiere salvato</label>
+              <select id="hour-site-select" onchange="if(this.value) document.getElementById('hour-site').value = this.value;"></select>
+            </div>
+          </div>
+
+          <div class="form-row hours-spacer">
+            <div class="form-group">
+              <label>Ore ordinarie</label>
+              <input type="number" id="hour-normal" min="0" max="24" step="0.5" value="8" />
+            </div>
+            <div class="form-group">
+              <label>Straordinari</label>
+              <input type="number" id="hour-ot" min="0" max="16" step="0.5" value="0" />
+            </div>
+          </div>
+
           <div class="form-group">
-            <label>Ore ordinarie</label>
-            <input type="number" id="hour-normal" min="0" max="24" step="0.5" value="8" />
+            <label>Note</label>
+            <input type="text" id="hour-note" placeholder="Es. Gettata, trasferta, pioggia..." />
           </div>
-          <div class="form-group">
-            <label>Straordinari</label>
-            <input type="number" id="hour-ot" min="0" max="16" step="0.5" value="0" />
-          </div>
+
+          <button class="btn amber full" type="button" onclick="addShift()">Salva in Tabella</button>
         </div>
-        <div class="form-group">
-          <label>Note</label>
-          <input type="text" id="hour-note" placeholder="Es. Gettata, trasferta, pioggia..." />
-        </div>
-        <button class="btn amber full" onclick="addShift()">Salva in Tabella</button>
       </div>
 
       <div class="card">
         <div class="card-head">
           <h2>Tabella Mensile Ore</h2>
-          <div class="table-bar" style="margin:0;">
+          <div class="table-bar">
             <input type="month" id="month-filter" onchange="renderAll()" />
-            <button class="btn soft sm" onclick="exportCsv()">Esporta CSV</button>
+            <button class="btn soft sm" type="button" onclick="exportCsv()">Esporta CSV</button>
           </div>
         </div>
         <div class="table-wrap">
@@ -382,9 +438,9 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
       <div class="card">
         <div class="card-head"><h2>Backup Dati</h2></div>
         <p class="payslip-sub" style="margin-bottom:12px;">
-          Esporta un file JSON con tutti i turni e il profilo. I PDF restano salvati in IndexedDB sul telefono.
+          Esporta un file JSON con turni, cantieri, avviso e profilo. I PDF restano salvati in IndexedDB sul telefono.
         </p>
-        <button class="btn full" style="margin-bottom:8px;" onclick="exportBackup()">Scarica backup JSON</button>
+        <button class="btn full" style="margin-bottom:8px;" type="button" onclick="exportBackup()">Scarica backup JSON</button>
         <label for="import-json" class="btn soft full" style="display:block; text-align:center;">Ripristina backup JSON</label>
         <input type="file" id="import-json" accept="application/json" style="display:none;" onchange="importBackup(event)" />
       </div>
@@ -403,6 +459,8 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
   <script>
     const SHIFTS_KEY = 'ab_shifts_v1';
     const PROFILE_KEY = 'ab_profile_v1';
+    const SITES_KEY = 'ab_sites_v1';
+    const NOTICE_KEY = 'ab_notice_v1';
     const DB_NAME = 'ab_pdf_db';
     const STORE_NAME = 'pdfs';
     const DAYS_IT = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
@@ -411,7 +469,8 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.style.display = 'block';
-      setTimeout(() => (el.style.display = 'none'), 2200);
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => (el.style.display = 'none'), 2200);
     }
 
     function escapeHtml(str) {
@@ -438,6 +497,68 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
       document.getElementById('header-user-role').textContent = isAdmin ? 'Admin / Gestione' : 'Operaio / Diario';
     }
 
+    function getSites() {
+      try {
+        const list = JSON.parse(localStorage.getItem(SITES_KEY) || '[]');
+        return Array.isArray(list) && list.length ? list : ['Residenza Parco Nord'];
+      } catch {
+        return ['Residenza Parco Nord'];
+      }
+    }
+
+    function saveSites(list) {
+      const clean = [...new Set(list.map(s => String(s || '').trim()).filter(Boolean))];
+      localStorage.setItem(SITES_KEY, JSON.stringify(clean.length ? clean : ['Residenza Parco Nord']));
+      return getSites();
+    }
+
+    function renderSiteOptions(selectedSite) {
+      const sites = getSites();
+      const opts = sites.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+
+      const quickSel = document.getElementById('quick-site-select');
+      if (quickSel) {
+        quickSel.innerHTML = opts;
+        if (selectedSite && sites.includes(selectedSite)) quickSel.value = selectedSite;
+      }
+
+      const formSel = document.getElementById('hour-site-select');
+      if (formSel) {
+        formSel.innerHTML = `<option value="">— Scegli salvato —</option>` + opts;
+        if (selectedSite && sites.includes(selectedSite)) formSel.value = selectedSite;
+      }
+
+      const dl = document.getElementById('sites-datalist');
+      if (dl) dl.innerHTML = opts;
+    }
+
+    function ensureSiteSaved(siteName, setActive = false) {
+      const clean = String(siteName || '').trim();
+      if (!clean) return;
+      saveSites([...getSites(), clean]);
+      if (setActive) {
+        const p = getProfile();
+        localStorage.setItem(PROFILE_KEY, JSON.stringify({ name: p.name || 'Ardian Berisha', site: clean }));
+        applyProfile();
+      } else {
+        renderSiteOptions(getProfile().site);
+      }
+    }
+
+    function selectActiveSite(siteName) {
+      ensureSiteSaved(siteName, true);
+      toast('Cantiere attivo aggiornato');
+    }
+
+    function addSiteFromHome() {
+      const input = document.getElementById('new-site-input');
+      const val = (input.value || '').trim();
+      if (!val) return toast('Scrivi il nome del cantiere');
+      input.value = '';
+      ensureSiteSaved(val, true);
+      toast('Cantiere salvato e attivato');
+    }
+
     function getProfile() {
       try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}'); } catch { return {}; }
     }
@@ -445,6 +566,7 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
     function saveProfile() {
       const name = document.getElementById('profile-name').value.trim() || 'Ardian Berisha';
       const site = document.getElementById('profile-site').value.trim() || 'Residenza Parco Nord';
+      ensureSiteSaved(site, false);
       localStorage.setItem(PROFILE_KEY, JSON.stringify({ name, site }));
       applyProfile();
       toast('Profilo salvato');
@@ -454,13 +576,50 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
       const p = getProfile();
       const name = p.name || 'Ardian Berisha';
       const site = p.site || 'Residenza Parco Nord';
+      ensureSiteSaved(site, false);
+
       document.getElementById('profile-name').value = name;
       document.getElementById('profile-site').value = site;
       document.getElementById('header-user-name').textContent = name;
       document.getElementById('hero-name').textContent = name;
       document.getElementById('hero-site-name').textContent = site;
+
+      const hourSite = document.getElementById('hour-site');
+      if (hourSite && !hourSite.value) hourSite.value = site;
+
       const parts = name.split(/\s+/);
       document.getElementById('avatar-initials').textContent = ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || 'AB';
+      renderSiteOptions(site);
+    }
+
+    function getNotice() {
+      try { return JSON.parse(localStorage.getItem(NOTICE_KEY) || '{}'); } catch { return {}; }
+    }
+
+    function saveNotice() {
+      const notice = {
+        date: (document.getElementById('notice-date-input').value || '').trim() || 'Dicembre',
+        title: (document.getElementById('notice-title-input').value || '').trim() || 'Avviso Direzione',
+        body: (document.getElementById('notice-body-input').value || '').trim() || 'Nessun dettaglio.'
+      };
+      localStorage.setItem(NOTICE_KEY, JSON.stringify(notice));
+      applyNotice();
+      toast('Avviso Direzione salvato');
+    }
+
+    function applyNotice() {
+      const n = getNotice();
+      const date = n.date || 'Dicembre';
+      const title = n.title || 'Chiusura Festività Natalizie';
+      const body = n.body || 'I cantieri saranno chiusi dal 24 Dicembre al 6 Gennaio. Rientro previsto giovedì 7 Gennaio alle ore 07:30.';
+
+      document.getElementById('notice-date-view').textContent = date;
+      document.getElementById('notice-title-view').textContent = title;
+      document.getElementById('notice-body-view').textContent = body;
+
+      document.getElementById('notice-date-input').value = date;
+      document.getElementById('notice-title-input').value = title;
+      document.getElementById('notice-body-input').value = body;
     }
 
     function getShifts() {
@@ -479,7 +638,7 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
 
     function addShift() {
       const date = document.getElementById('hour-date').value;
-      const site = document.getElementById('hour-site').value.trim() || document.getElementById('profile-site').value.trim() || 'Cantiere';
+      const site = document.getElementById('hour-site').value.trim() || getProfile().site || 'Cantiere';
       const normal = Number(document.getElementById('hour-normal').value || 0);
       const ot = Number(document.getElementById('hour-ot').value || 0);
       const note = document.getElementById('hour-note').value.trim();
@@ -488,6 +647,7 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
       const list = getShifts();
       list.push({ id: Date.now(), date, site, normal, ot, note });
       setShifts(list);
+      ensureSiteSaved(site, true);
 
       document.getElementById('hour-note').value = '';
       document.getElementById('month-filter').value = date.slice(0, 7);
@@ -554,11 +714,7 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
       const db = await openDb();
       const tx = db.transaction(STORE_NAME, 'readwrite');
       tx.objectStore(STORE_NAME).put({
-        id: Date.now(),
-        title,
-        net,
-        addedAt: new Date().toISOString().slice(0, 10),
-        data: buffer
+        id: Date.now(), title, net, addedAt: new Date().toISOString().slice(0, 10), data: buffer
       });
       await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
 
@@ -655,7 +811,7 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
     }
 
     function exportBackup() {
-      const payload = { profile: getProfile(), shifts: getShifts() };
+      const payload = { profile: getProfile(), sites: getSites(), notice: getNotice(), shifts: getShifts() };
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
       a.download = 'backup-ardian-berisha.json';
@@ -671,8 +827,11 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
         try {
           const parsed = JSON.parse(reader.result);
           if (parsed.profile) localStorage.setItem(PROFILE_KEY, JSON.stringify(parsed.profile));
+          if (Array.isArray(parsed.sites)) saveSites(parsed.sites);
+          if (parsed.notice) localStorage.setItem(NOTICE_KEY, JSON.stringify(parsed.notice));
           if (Array.isArray(parsed.shifts)) setShifts(parsed.shifts);
           applyProfile();
+          applyNotice();
           renderAll();
           toast('Backup ripristinato');
         } catch {
@@ -691,6 +850,7 @@ input[type="date"] { min-width: 0; max-width: 100%; -webkit-appearance: none; }
     document.getElementById('hour-date').valueAsDate = now;
     document.getElementById('month-filter').value = now.toISOString().slice(0, 7);
     applyProfile();
+    applyNotice();
     renderAll();
 
     if ('serviceWorker' in navigator) {
