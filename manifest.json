@@ -1,15 +1,16 @@
 {
-  "name": "F&J COSTRUZIONI - Area Dipendenti",
-  "short_name": "F&J App",
-  "start_url": "index.html",
+  "name": "Ardian Berisha - Portale Ore & PDF",
+  "short_name": "ARDIAN",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f172a",
-  "theme_color": "#f59e0b",
+  "theme_color": "#0f172a",
   "icons": [
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
