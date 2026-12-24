@@ -8,18 +8,19 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="apple-touch-icon" href="icon-512.png" />
   <style>
-    :root {
-      --navy: #0f172a;
-      --navy-2: #1e293b;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --amber: #f59e0b;
-      --amber-soft: #fef3c7;
-      --amber-ink: #92400e;
-      --border: #e2e8f0;
-      --danger: #ef4444;
+        :root {
+      --navy: #000000;        /* Nero puro per header, pulsanti principali e card hero */
+      --navy-2: #1f2937;      /* Grigio antracite scuro */
+      --bg: #f3f4f6;          /* Grigio chiarissimo di sfondo */
+      --card: #ffffff;        /* Bianco puro per le card */
+      --ink: #111827;         /* Nero/grigio scurissimo per i testi */
+      --muted: #6b7280;       /* Grigio medio per sottotitoli ed etichette */
+      --amber: #e5e7eb;       /* Grigio chiaro al posto del giallo (pulsanti/accenti) */
+      --amber-soft: #f9fafb;  /* Bianco sporco / grigio chiarissimo per Avviso Direzione */
+      --amber-ink: #111827;   /* Nero per i testi dell'avviso e link */
+      --border: #d1d5db;      /* Grigio bordo pulito */
+      --danger: #111827;      /* Nero anche per elimina (oppure lascia #ef4444 se lo preferisci rosso) */
+    }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--ink); padding-bottom: 88px; min-height: 100vh; }
